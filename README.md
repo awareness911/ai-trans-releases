@@ -11,12 +11,15 @@
 
 AI Trans asks the model to translate primarily Arabic text into English and other text into Modern Standard Arabic. The interface language is independent of the translation direction.
 
-## What's new in v1.1.0
+## What's new in v1.1.1
 
-- **Selection translation in SumatraPDF and Edge.** Use the shortcut while automatic translation is on, then select another passage. Clipboard reads run separately from the interface and retry briefly if the viewer returns empty text.
-- **Two-field setup.** Paste your API key. AI Trans recognizes several key formats locally and accepts a provider name, model ID or HTTPS endpoint when needed.
-- **More responsive requests.** Longer passages get more time. The app retries some temporary failures, reuses recent translations and lets you cancel a manual request.
-- **Bilingual desktop controls.** Switch between Arabic and English, change the light or dark theme, and listen to either text using installed Windows voices. The app remembers your language and theme.
+- **Keep the result in sync.** Editing the source clears the previous translation and disables its copy and speech buttons. Selections above 30,000 characters are rejected before trimming.
+- **Get clearer Gemini failures.** AI Trans skips retries for invalid requests and rejected keys, respects server cooldowns and discards replies without a successful finish status.
+- **Check OpenRouter pricing before sending text.** AI Trans checks the public catalog for each uncached translation. If it cannot verify zero pricing, it stops before sending your key or text.
+- **Forget a saved Gemini key.** Click the delete icon beside the API key and confirm. This removes the local copy. To revoke a key, use your provider’s dashboard.
+- **Read across displays.** The popup uses the target monitor’s scaling. The translation cache keeps frequently used results when it reaches capacity.
+
+**Already using AI Trans?** Open the main window and choose **Update to 1.1.1** when it appears. The app checks GitHub on launch and every six hours while running. You can also [download the release manually](https://github.com/awareness911/ai-trans-releases/releases/latest).
 
 ## Quick start
 
@@ -51,10 +54,12 @@ Enter the key only in **API Key**. Recognized key formats include Gemini, OpenRo
 
 Replace the example host and model with your provider's values. For a custom URL without a model, AI Trans queries the service's model list. If it cannot identify a single model, append `#model-id`. Review the destination and pricing before confirming. Providers may charge for requests or enforce rate limits.
 
+If OpenRouter pricing cannot be verified, retry later or select a listed free model. The app also sends a zero-price limit with the translation request.
+
 ## Security & privacy
 
 - Translation uses an external API. The provider receives the translation request and the credential needed to authorize it.
-- Windows protects a saved Gemini key under the current user account. Other provider keys are session-only. **Exit** from the tray to end the session.
+- Windows protects a saved Gemini key under the current user account. Use the delete button beside the key to forget a saved Gemini key. Other provider keys are session-only. **Exit** from the tray to end the session.
 - The app skips recognized password fields and blocks several common credential patterns. These checks cannot identify every sensitive passage.
 - Selection capture can temporarily use the Windows clipboard. The app attempts to restore its previous contents.
 

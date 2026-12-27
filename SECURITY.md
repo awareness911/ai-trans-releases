@@ -21,6 +21,7 @@ Avoid submitting passwords, private keys, financial details, medical records or 
 | Enter a key | The app checks key prefixes locally. Detection alone sends no network request. |
 | Translate uncached text | The selected provider receives the text, translation instructions and authentication header over HTTPS. The provider's policies govern retention, pricing and downstream processing. |
 | Configure a custom endpoint without a model ID | On use, AI Trans may request the provider's model list with your key. Supply `#model-id` to specify the model directly. |
+| Use OpenRouter for an uncached translation | The app first fetches the public model catalog without a key or text. Missing or unverified pricing blocks the translation. |
 | Check for updates | The app queries GitHub for release metadata after activation and every six hours while running. GitHub receives standard connection data such as your IP address. The update client does not send your translation text or API key. |
 | Play speech | AI Trans uses installed Windows voices and passes synthesized audio to the player in memory. |
 
@@ -39,9 +40,9 @@ Always verify the destination before confirming a compatible provider. HTTPS pro
 | Gemini API key | After a successful Gemini translation, AI Trans can save the key to `%LOCALAPPDATA%\ScreenTranslator\key.bin` using Windows DPAPI with [CurrentUser scope](https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.dataprotectionscope). Software running as the same Windows user may also be able to decrypt it. |
 | Other provider keys | Kept in the running session. Exiting the app ends that session. |
 | Interface preferences | `language.txt` and `theme.txt` under `%LOCALAPPDATA%\ScreenTranslator`. |
-| Translation cache | Up to 100 source and result pairs in process memory. Results are eligible for reuse for ten minutes. Expired entries may remain in memory until replaced, cleared or the process exits. |
+| Translation cache | Up to 100 source and result pairs in process memory. Results are eligible for reuse for ten minutes. At capacity, the least recently used entry is evicted. Expired entries may remain in memory until replaced, cleared or the process exits. |
 
-To remove a saved Gemini key, **exit AI Trans from the tray first**, then delete only `%LOCALAPPDATA%\ScreenTranslator\key.bin`. Changing providers or clearing the visible field does not necessarily remove an earlier saved Gemini key.
+Use the delete button next to the API key and confirm to forget a saved Gemini key. To remove it manually, **exit AI Trans from the tray first**, then delete only `%LOCALAPPDATA%\ScreenTranslator\key.bin`. Changing providers or clearing the visible field does not necessarily remove an earlier saved Gemini key.
 
 ## Selection and clipboard
 
@@ -53,7 +54,7 @@ Recognized password fields and several common credential patterns are filtered. 
 
 ## Update integrity
 
-The updater reads release metadata from the configured repository, `awareness911/ai-trans-releases`. Installation starts when you choose an available update. The app checks the release URL, limits the download to 512 MiB, and compares its byte count and SHA-256 digest with the release metadata before replacing the executable.
+The updater reads release metadata from the configured repository, `awareness911/ai-trans-releases`. Installation starts when you choose an available update. The x64 updater accepts only the Ai.Trans.exe release asset, checks the x64 executable header and the release URL, limits the download to 512 MiB, and compares its byte count and SHA-256 digest with the release metadata before replacing the executable.
 
 The digest checks the download against metadata from the same release source. It does not independently authenticate the publisher or protect against a compromised release account.
 
