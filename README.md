@@ -6,27 +6,30 @@
 
 <p align="center">
   <img src="docs/images/english-light.png" width="48%" alt="English interface in light mode translating an English sentence into Arabic">
-  <img src="docs/images/arabic-dark.png" width="48%" alt="English interface in dark mode translating an Arabic sentence into English">
+  <img src="docs/images/arabic-dark.png" width="48%" alt="Arabic interface in dark mode with provider settings open">
 </p>
 
 AI Trans asks the model to translate primarily Arabic text into English and other text into Modern Standard Arabic. The interface language is independent of the translation direction.
 
-## What's new in v1.1.1
+## What's new in v1.1.2
 
-- **Keep the result in sync.** Editing the source clears the previous translation and disables its copy and speech buttons. Selections above 30,000 characters are rejected before trimming.
-- **Get clearer Gemini failures.** AI Trans skips retries for invalid requests and rejected keys, respects server cooldowns and discards replies without a successful finish status.
-- **Check OpenRouter pricing before sending text.** AI Trans checks the public catalog for each uncached translation. If it cannot verify zero pricing, it stops before sending your key or text.
-- **Forget a saved Gemini key.** Click the delete icon beside the API key and confirm. This removes the local copy. To revoke a key, use your provider’s dashboard.
-- **Read across displays.** The popup uses the target monitor’s scaling. The translation cache keeps frequently used results when it reaches capacity.
+- **Compare the two texts side by side.** The main window puts the translation on a tinted background. Switching between English and Arabic reverses the panes and direction arrow. Light and dark themes use the same layout.
+- **Resize the selection popup.** Drag its right edge, bottom edge or lower-right corner. The expand button switches between compact and wide views.
+- **Scroll long passages independently.** Each pane has its own slim scrollbar outside the text. Hover over the handle to widen it, drag it, or click above or below it to move by one page.
+- **Keep provider settings out of the way.** Click the provider name in the title bar to show or hide the key and model fields. A saved profile starts collapsed.
+- **Remember your provider.** AI Trans encrypts one API key, provider address and model together using Windows DPAPI for the current account. Click the disk icon to save immediately. The app also saves valid settings after translation or when you close the window or exit. Saving another profile replaces the previous one.
+- **Choose a service.** Use the arrow beside Provider or paste an HTTPS endpoint. Native Claude Messages, DeepL and Responses requests are supported alongside Gemini and Chat Completions.
+- **Keep control of the destination.** Switching to a different endpoint clears a restored key from the form. Check the destination and pricing when prompted. Delete the saved copy with the trash icon.
+- **Read in either direction.** The interface adapts to Arabic or English. URLs and keys keep their original direction.
 
-**Already using AI Trans?** Open the main window and choose **Update to 1.1.1** when it appears. The app checks GitHub on launch and every six hours while running. You can also [download the release manually](https://github.com/awareness911/ai-trans-releases/releases/latest).
+To upgrade from v1.1.1, open AI Trans and choose **Update to 1.1.2** when it appears. For a manual upgrade, follow step 1 below.
 
 ## Quick start
 
 **Requirements** · Windows 10 build 19041 or later on x64, an internet connection and a provider API key. The download includes the .NET runtime.
 
 1. Download [Ai.Trans.exe](https://github.com/awareness911/ai-trans-releases/releases/latest/download/Ai.Trans.exe) and open it from a folder where you can save files. No installer is required. If you are upgrading manually, exit the previous copy from the tray first.
-2. Enter your own **API Key**. Check the detected provider before translating. If necessary, fill in **Provider** using the examples below.
+2. Click **Set up provider** or the current provider name if the fields are hidden. Enter your own **API Key**. Check the detected provider before translating. If necessary, fill in **Provider** using the examples below.
 3. To switch from the default Arabic interface, click **English** in the title bar. Try a short, non-sensitive sentence in the main window. Press <kbd>Ctrl</kbd> + <kbd>Enter</kbd> or click **Translate**.
 
 | Action | How to use it |
@@ -50,16 +53,21 @@ Enter the key only in **API Key**. Recognized key formats include Gemini, OpenRo
 | Identify an ambiguous key | `DeepSeek`, `OpenAI`, `Gemini`, `OpenRouter`, `Groq` or `Anthropic` |
 | Select a model | `gemini-3.5-flash-lite` or `OpenAI#gpt-4.1-mini` |
 | Use OpenRouter's [free model router](https://openrouter.ai/docs/guides/routing/routers/free-router) | `openrouter/free` or a supported `provider/model:free` ID |
+| Claude Messages | `Anthropic#claude-haiku-4-5` |
+| DeepL | `DeepL` for Pro or `DeepLFree` for Free |
+| OpenAI Responses | `https://api.openai.com/v1/responses#gpt-4.1-mini` |
+| Azure OpenAI v1 | `https://your-resource.openai.azure.com/openai/v1#deployment-name` |
+| Additional Chat Completions services | `Mistral`, `Together#model-id`, `xAI#model-id`, `Cerebras#model-id` or `HuggingFace#model-id` |
 | Connect an OpenAI-compatible service | `https://example.org/v1#model-id` |
 
-Replace the example host and model with your provider's values. For a custom URL without a model, AI Trans queries the service's model list. If it cannot identify a single model, append `#model-id`. Review the destination and pricing before confirming. Providers may charge for requests or enforce rate limits.
+Replace the example host and model with your provider's values. Custom services need an HTTPS endpoint that accepts OpenAI-compatible requests with a bearer key. Other protocols require a separate integration. For a custom URL without a model, AI Trans queries the service's model list. If it cannot identify a single model, append `#model-id`. Review the destination and pricing before confirming. Providers may charge for requests or enforce rate limits.
 
 If OpenRouter pricing cannot be verified, retry later or select a listed free model. The app also sends a zero-price limit with the translation request.
 
 ## Security & privacy
 
 - Translation uses an external API. The provider receives the translation request and the credential needed to authorize it.
-- Windows protects a saved Gemini key under the current user account. Use the delete button beside the key to forget a saved Gemini key. Other provider keys are session-only. **Exit** from the tray to end the session.
+- Windows protects the saved provider settings with DPAPI. Use the trash icon to remove the local copy. Other software running as your Windows account can access it.
 - The app skips recognized password fields and blocks several common credential patterns. These checks cannot identify every sensitive passage.
 - Selection capture can temporarily use the Windows clipboard. The app attempts to restore its previous contents.
 
@@ -87,3 +95,4 @@ If the values differ, do not run the file. See [Update integrity](SECURITY.md#up
 ## Support
 
 This repository distributes Windows releases and documentation. For a reproducible issue, include the app version, Windows version, provider name and steps using sample text in a [bug report](https://github.com/awareness911/ai-trans-releases/issues). For security concerns, follow the [private reporting instructions](SECURITY.md#report-a-vulnerability).
+

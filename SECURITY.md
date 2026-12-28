@@ -37,12 +37,12 @@ Always verify the destination before confirming a compatible provider. HTTPS pro
 
 | Data | Storage and lifetime |
 | --- | --- |
-| Gemini API key | After a successful Gemini translation, AI Trans can save the key to `%LOCALAPPDATA%\ScreenTranslator\key.bin` using Windows DPAPI with [CurrentUser scope](https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.dataprotectionscope). Software running as the same Windows user may also be able to decrypt it. |
-| Other provider keys | Kept in the running session. Exiting the app ends that session. |
+| Active provider profile | On explicit save, successful translation or window close, AI Trans saves the key and destination together to `%LOCALAPPDATA%\ScreenTranslator\key.bin` using Windows DPAPI with [CurrentUser scope](https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.dataprotectionscope). Software running as the same Windows user may also be able to decrypt it. |
+| Provider approval | Applies only to the current session. Restoring settings sends no translation request. |
 | Interface preferences | `language.txt` and `theme.txt` under `%LOCALAPPDATA%\ScreenTranslator`. |
 | Translation cache | Up to 100 source and result pairs in process memory. Results are eligible for reuse for ten minutes. At capacity, the least recently used entry is evicted. Expired entries may remain in memory until replaced, cleared or the process exits. |
 
-Use the delete button next to the API key and confirm to forget a saved Gemini key. To remove it manually, **exit AI Trans from the tray first**, then delete only `%LOCALAPPDATA%\ScreenTranslator\key.bin`. Changing providers or clearing the visible field does not necessarily remove an earlier saved Gemini key.
+Use the delete button next to the API key and confirm to forget the saved provider profile. To remove it manually, **exit AI Trans from the tray first**, then delete only `%LOCALAPPDATA%\ScreenTranslator\key.bin`. Changing providers or clearing the visible field does not necessarily remove an earlier saved Gemini key.
 
 ## Selection and clipboard
 
